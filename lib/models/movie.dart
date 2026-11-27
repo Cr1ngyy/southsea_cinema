@@ -7,6 +7,8 @@ class Movie {
   final double ticketPrice;
   final String posterPath;
 
+  String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
+
   const Movie(
       {required this.id,
       required this.title,
@@ -16,5 +18,40 @@ class Movie {
       required this.ticketPrice,
       required this.posterPath});
 
-  String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
+  factory Movie.fromJson(Map<String, dynamic> json) {
+  final String id = json['id'] as String;
+  final String title = json['title'] as String;
+  final String synopsis = json['synopsis'] as String;
+  final String age = json['age'] as String;
+  final String runtime = json['runtime'] as String;
+  final double ticketPrice = json['price'] as double;
+  final String posterPath = json['posterPath'] as String;
+
+  return Movie(
+      id: id,
+      title: title,
+      synopsis: synopsis,
+      age: age,
+      runtime: runtime,
+      ticketPrice: ticketPrice,
+      posterPath: posterPath,
+    );
+  }
+
+   Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{
+      'id': id,
+      'title': title,
+      'synopsis': synopsis,
+      'age': age,
+      'runtime': runtime,
+      'ticketPrice': ticketPrice,
+      'posterPath': posterPath,
+    };
+    return data;
+  }
+
+
+
+
 }
