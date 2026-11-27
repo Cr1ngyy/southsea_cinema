@@ -3,6 +3,8 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
+import 'package:southsea_cinema/models/cart_item.dart';
+import 'package:southsea_cinema/repositories/cart_repository.dart';
 
 class MovieListing extends StatelessWidget {
   final Movie movie;
@@ -52,7 +54,7 @@ class MovieListing extends StatelessWidget {
             SizedBox(
               height: 25,
             ),
-            TicketOrderSystem()
+            TicketOrderSystem(movie: movie)
           ],
         ),
       ),
@@ -62,8 +64,9 @@ class MovieListing extends StatelessWidget {
 
 class TicketOrderSystem extends StatefulWidget {
   final int maxTicketOrder;
+  final Movie movie;
 
-  const TicketOrderSystem({super.key, this.maxTicketOrder = 5});
+  const TicketOrderSystem({super.key, this.maxTicketOrder = 5, required this.movie});
 
   @override
   State<StatefulWidget> createState() {
@@ -74,6 +77,11 @@ class TicketOrderSystem extends StatefulWidget {
 class _TicketOrderSystem extends State<TicketOrderSystem> {
   int ticketQuantity = 0;
   int totalTickets = 0;
+  int _quantity = 1;
+  String _confirmationMessage = '';
+
+
+  
 
   @override
   Widget build(BuildContext context) {
@@ -84,19 +92,20 @@ class _TicketOrderSystem extends State<TicketOrderSystem> {
           children: [
             Row(
               children: [
-                DropdownMenu<int>(
-                    onSelected: (value) {
-                      if (value != null) {
-                        ticketQuantity = value;
-                      }
-                    },
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(value: 1, label: '1'),
-                      DropdownMenuEntry(value: 2, label: '2'),
-                      DropdownMenuEntry(value: 3, label: '3'),
-                      DropdownMenuEntry(value: 4, label: '4'),
-                      DropdownMenuEntry(value: 5, label: '5')
-                    ]),
+                DropdownButton<int>(
+                value: _quantity,
+                items: [1, 2, 3, 4, 5].map((int quantity) {
+                  return DropdownMenuItem<int>(
+                    value: quantity,
+                    child: Text('$quantity'),
+                  );
+                }).toList(),
+                onChanged: (int? newValue) {
+                  setState(() {
+                    _quantity = newValue!;
+                  });
+                },
+              ),
                 SizedBox(
                   width: 10,
                 ),
@@ -106,17 +115,37 @@ class _TicketOrderSystem extends State<TicketOrderSystem> {
             SizedBox(
               height: 20,
             ),
-            PrimaryButton(label: 'ORDER TICKET(S)', onPressed: _orderTickets),
+            PrimaryButton(label: 'ORDER TICKET(S)', onPressed: _addToBasket),
             Text("Total tickets sold: $totalTickets")
           ],
         ));
   }
 
-  void _orderTickets() {
-    if (ticketQuantity <= widget.maxTicketOrder) {
-      setState(() {
-        totalTickets += ticketQuantity;
-      });
-    }
+  // void _orderTickets() {
+  //   if (ticketQuantity <= widget.maxTicketOrder) {
+  //     setState(() {
+  //       totalTickets += ticketQuantity;
+  //     });
+  //   }
+  // }
+
+  void _addToBasket() {
+  if (_quantity > 0) {
+    final CartItem item = CartItem(
+      movie: widget.movie,
+      quantity: _quantity,
+    );
+
+    CartRepository.instance.addItem(item);
+
+    setState(() {
+      _confirmationMessage =
+          'Added $_quantity ${widget.movie.title} to basket';
+    });
+  } else {
+    setState(() {
+      _confirmationMessage = 'Please select at least 1 ticket';
+    });
   }
+}
 }
