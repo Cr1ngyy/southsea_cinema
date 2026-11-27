@@ -113,7 +113,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
         appBar: AppBar(
           title: const Text(appTitle),
-          actions: const [BasketButton(), SettingsScreen()],
+          actions: const [BasketButton()],
         ),
         body: SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
