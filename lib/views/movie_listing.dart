@@ -122,14 +122,6 @@ class _TicketOrderSystem extends State<TicketOrderSystem> {
         ));
   }
 
-  // void _orderTickets() {
-  //   if (ticketQuantity <= widget.maxTicketOrder) {
-  //     setState(() {
-  //       totalTickets += ticketQuantity;
-  //     });
-  //   }
-  // }
-
   void _addToBasket() {
   if (_quantity > 0) {
     final CartItem item = CartItem(

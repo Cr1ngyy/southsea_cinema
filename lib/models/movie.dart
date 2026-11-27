@@ -24,7 +24,7 @@ class Movie {
   final String synopsis = json['synopsis'] as String;
   final String age = json['age'] as String;
   final String runtime = json['runtime'] as String;
-  final double ticketPrice = json['ticketPrice'] as double;
+  final double ticketPrice = (json['ticketPrice'] as num).toDouble();
   final String posterPath = json['posterPath'] as String;
 
   return Movie(
