@@ -112,14 +112,12 @@ class _TicketOrderSystem extends State<TicketOrderSystem> {
                 SizedBox(
                   width: 10,
                 ),
-                Text('test')
               ],
             ),
             SizedBox(
               height: 20,
             ),
             PrimaryButton(label: 'ORDER TICKET(S)', onPressed: _addToBasket),
-            Text("Total tickets sold: $totalTickets")
           ],
         ));
   }

@@ -94,9 +94,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+
     _nameController = TextEditingController();
     _addressController = TextEditingController();
     _emailController = TextEditingController();
+
+    _loadSettings();
   }
 
   @override
@@ -104,7 +107,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _nameController.dispose();
     _addressController.dispose();
     _emailController.dispose();
-    _loadSettings();
+
     super.dispose();
   }
 
