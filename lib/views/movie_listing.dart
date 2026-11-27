@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatelessWidget {
   final Movie movie;
@@ -12,11 +13,8 @@ class MovieListing extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(appTitle, style: cinemaHeaderStyle),
-        backgroundColor: cinemaSurface,
-        iconTheme: const IconThemeData(color: cinemaBrand),
-        elevation: 0,
-      ),
+        title: const Text(appTitle)
+        ),
       drawer: const NavDrawer(),
       body: Container(
         padding: EdgeInsets.all(15),
@@ -108,13 +106,7 @@ class _TicketOrderSystem extends State<TicketOrderSystem> {
             SizedBox(
               height: 20,
             ),
-            ElevatedButton(
-              onPressed: _orderTickets,
-              style: ElevatedButton.styleFrom(
-                  shape:
-                      RoundedRectangleBorder(borderRadius: BorderRadius.zero)),
-              child: const Text("Order Ticket(s)"),
-            ),
+            PrimaryButton(label: 'ORDER TICKET(S)', onPressed: _orderTickets),
             Text("Total tickets sold: $totalTickets")
           ],
         ));
